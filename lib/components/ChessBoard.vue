@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Key } from "@lichess-org/chessground/types";
-import { computed, ref, watch } from "vue";
+import { computed, nextTick, ref, watch } from "vue";
 
 import { buildBoardConfig } from "../config";
 import { isPromotionMove, normalizeCastlingMove } from "../moves";
@@ -33,6 +33,10 @@ const {
 	resetKey,
 	promotionLabel,
 	promotionLabels,
+	promotionMode = "picker",
+	resyncOnMove = false,
+	highlightCustom,
+	disableContextMenu = false,
 } = defineProps<ChessBoardProps>();
 
 const emit = defineEmits<{
@@ -63,6 +67,8 @@ const config = computed(() =>
 		shapes,
 		brushes,
 		drawable,
+		highlightCustom,
+		disableContextMenu,
 		onAfter: handleAfter,
 		onPremove: (move) => emit("premove", move),
 		onPremoveCancel: () => emit("premoveCancel"),
@@ -74,13 +80,12 @@ const turn = computed(() => config.value.turnColor ?? "white");
 
 function handleAfter(from: Key, to: Key) {
 	const move = normalizeCastlingMove({ from, to });
-
-	if (isPromotionMove({ fen, from: move.from, to: move.to })) {
+	if (promotionMode === "picker" && isPromotionMove({ fen, from: move.from, to: move.to })) {
 		pending.value = move;
 		return;
 	}
-
 	emit("move", move);
+	if (resyncOnMove) nextTick(() => api.value?.set(config.value));
 }
 
 function promote(role: PromotionRole) {

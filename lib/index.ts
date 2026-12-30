@@ -36,6 +36,7 @@ export type {
 	LastMove,
 	PremoveOptions,
 	PromotionLetter,
+	PromotionMode,
 	PromotionPickerProps,
 	PromotionRole,
 	SquareMove,

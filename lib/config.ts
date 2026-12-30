@@ -1,5 +1,5 @@
 import type { Config } from "@lichess-org/chessground/config";
-import type { Color } from "@lichess-org/chessground/types";
+import type { Color, Key } from "@lichess-org/chessground/types";
 
 import { fenInCheck } from "./check";
 import { turnFromFen } from "./fen";
@@ -22,6 +22,10 @@ function resolveMovableColor(options: BoardConfigOptions, turn: Color): Color | 
 	return turn;
 }
 
+function buildHighlight(custom?: Map<Key, string>): NonNullable<Config["highlight"]> {
+	return { lastMove: true, check: true, ...(custom ? { custom } : {}) };
+}
+
 export function buildBoardConfig(options: BoardConfigOptions): Config {
 	const turn = options.turnColor ?? turnFromFen(options.fen);
 	const movableColor = resolveMovableColor(options, turn);
@@ -38,7 +42,8 @@ export function buildBoardConfig(options: BoardConfigOptions): Config {
 		coordinates: options.coordinates ?? true,
 		autoCastle: options.autoCastle ?? true,
 		viewOnly: options.viewOnly ?? false,
-		highlight: { lastMove: true, check: true },
+		disableContextMenu: options.disableContextMenu ?? false,
+		highlight: buildHighlight(options.highlightCustom),
 		animation: { enabled: true, duration: options.animationDuration ?? 150 },
 		movable: {
 			free: false,
