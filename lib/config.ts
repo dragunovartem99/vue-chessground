@@ -40,6 +40,7 @@ export function buildBoardConfig(options: BoardConfigOptions): Config {
 		check: options.check ?? fenInCheck(options.fen),
 		lastMove: toLastMove(options.lastMove),
 		coordinates: options.coordinates ?? true,
+		coordinatesOnSquares: options.coordinatesOnSquares ?? false,
 		autoCastle: options.autoCastle ?? true,
 		viewOnly: options.viewOnly ?? false,
 		disableContextMenu: options.disableContextMenu ?? false,
