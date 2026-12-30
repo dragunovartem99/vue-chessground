@@ -1,0 +1,71 @@
+.vcg-promotion-backdrop {
+	position: absolute;
+	inset: 0;
+	z-index: 20;
+	display: grid;
+	place-items: center;
+	background: rgb(16 21 27 / 62%);
+}
+
+.vcg-promotion-picker {
+	display: flex;
+	gap: 0.5rem;
+	padding: 0.65rem;
+	border: 1px solid var(--vcg-picker-border, var(--line, #c9ae88));
+	border-radius: 14px;
+	background: var(--vcg-picker-bg, var(--surface, var(--color-surface, #ffffff)));
+	box-shadow: 0 18px 40px rgb(0 0 0 / 40%);
+}
+
+.vcg-promotion-picker button {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 3.8rem;
+	height: 3.8rem;
+	padding: 0.3rem;
+	border: 1px solid #c9ae88;
+	border-radius: 10px;
+	background: #f0d9b5;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.vcg-promotion-picker button:hover {
+	border-color: var(--vcg-accent, var(--accent, #3b82f6));
+	background: #fae7c6;
+	box-shadow: 0 0 0 2px rgb(59 130 246 / 45%);
+}
+
+.vcg-promotion-picker piece {
+	display: block;
+	position: static;
+	width: 3rem;
+	height: 3rem;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: contain;
+}
+
+.vcg-promotion-kbd {
+	position: absolute;
+	right: 3px;
+	bottom: 3px;
+	padding: 2px 4px;
+	border-radius: 4px;
+	background: rgb(16 33 49 / 88%);
+	color: #fff;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+@media (hover: none) {
+	.vcg-promotion-kbd {
+		display: none;
+	}
+}
