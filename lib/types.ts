@@ -41,6 +41,7 @@ export type BoardConfigOptions = {
 	movableColor?: Color;
 	autoCastle?: boolean;
 	coordinates?: boolean;
+	coordinatesOnSquares?: boolean;
 	animationDuration?: number;
 	premove?: boolean | PremoveOptions;
 	shapes?: DrawShape[];
