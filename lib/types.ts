@@ -2,6 +2,7 @@ import type { DrawBrushes, DrawShape } from "@lichess-org/chessground/draw";
 import type { Color, Key } from "@lichess-org/chessground/types";
 
 export type PromotionRole = "queen" | "rook" | "bishop" | "knight";
+export type PromotionMode = "picker" | "manual";
 export type PromotionLetter = "q" | "r" | "b" | "n";
 
 export type SquareMove = {
@@ -45,6 +46,8 @@ export type BoardConfigOptions = {
 	shapes?: DrawShape[];
 	brushes?: DrawBrushes;
 	drawable?: boolean;
+	highlightCustom?: Map<Key, string>;
+	disableContextMenu?: boolean;
 	onAfter?: (from: Key, to: Key) => void;
 	onPremove?: (move: SquareMove) => void;
 	onPremoveCancel?: () => void;
@@ -59,6 +62,8 @@ export type ChessBoardProps = Omit<
 	resetKey?: string | number;
 	promotionLabel?: string;
 	promotionLabels?: Partial<Record<PromotionRole, string>>;
+	promotionMode?: PromotionMode;
+	resyncOnMove?: boolean;
 };
 
 export type PromotionPickerProps = {

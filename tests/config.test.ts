@@ -72,6 +72,14 @@ describe("buildBoardConfig premoves and extras", () => {
 		expect(config.drawable).toMatchObject({ enabled: false, autoShapes: shapes });
 		expect(config.coordinates).toBe(false);
 		config.movable?.events?.after?.("h1" as never, "h2" as never, {} as never);
+		const custom = new Map([["e1" as never, "hover-square"]]);
+		const extra = buildBoardConfig({
+			fen: FEN,
+			highlightCustom: custom,
+			disableContextMenu: true,
+		});
+		expect(extra.highlight?.custom).toBe(custom);
+		expect(extra.disableContextMenu).toBe(true);
 		expect(onAfter).toHaveBeenCalledWith("h1", "h2");
 	});
 });

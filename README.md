@@ -86,6 +86,12 @@ function onMove(move: BoardMove) {
 | `promotionLabel`    | `string`                                      | `"Choose promotion piece"` | Accessible label of the promotion dialog.                                              |
 | `promotionLabels`   | `Partial<Record<PromotionRole, string>>`      | English names              | Localized button labels.                                                               |
 
+### External promotion UI and highlights
+
+- Set `promotionMode="manual"` to skip the built-in `<PromotionPicker>`: moves are emitted immediately as `{ from, to }` so your own promotion UI (for example, buttons in a side panel) can handle the role.
+- Set `resyncOnMove` to push `api.set(config)` on the next tick after each emitted move. Combined with `promotionMode="manual"`, this immediately restores the unchanged `fen` on the board while your promotion UI decides.
+- Pass `highlightCustom` (`Map<Key, string>`) to map square highlight classes (`highlight.custom`), `disableContextMenu` to suppress the browser context menu, and `check={false}` to hide check highlight.
+
 ### Events
 
 - `move` → `{ from, to, promotion? }`, where `promotion` is `"queen"`, `"rook"`, `"bishop"`, or `"knight"`.
